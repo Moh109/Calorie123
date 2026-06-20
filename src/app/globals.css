@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(21, 224, 138, 0.06), transparent 60%),
+    #05070a;
+}
+
+/* Avoid iOS zoom on input focus. */
+input,
+select,
+button,
+textarea {
+  font-size: 16px;
+}
+
+/* Hide number-input spinners for a cleaner look. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1a212a transparent;
+}
+
+@layer components {
+  /* Uppercase, letter-spaced micro-label — the WHOOP signature. */
+  .label {
+    @apply text-[10px] font-semibold uppercase tracking-label text-muted;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-card;
+  }
+}
